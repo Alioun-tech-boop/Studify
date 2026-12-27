@@ -71,13 +71,20 @@ export function MarketplaceToolbar({ value, onChange, onSubmit, showHomeSections
     <div className="studify-marketplace-topbar w-full border-b border-red-100 bg-white">
       <div className="container-premium py-1 sm:py-1.5">
       <div className="flex w-full min-w-0 items-center justify-between gap-2 px-3 py-1.5 text-slate-900 sm:px-4">
+        <h1 className="studify-brand mr-auto min-w-0 shrink-0 text-left text-xl font-black tracking-tight text-red-800 sm:text-2xl">Studify</h1>
+
+        <nav aria-label="Navigation principale" className="hidden lg:flex shrink-0 items-center gap-5 xl:gap-7">
+          <a href="/" aria-current={typeof window !== 'undefined' && window.location.pathname === '/' ? 'page' : undefined} className="whitespace-nowrap text-sm font-black tracking-tight text-slate-800 transition-colors hover:text-red-700 xl:text-base">Accueil</a>
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <div className="relative min-w-0 shrink-0">
           <button type="button" onClick={() => setPanel(panel === 'schools' ? null : 'schools')} aria-expanded={panel === 'schools'} aria-label="Filtrer par établissement" className="flex h-9 max-w-[7.5rem] items-center gap-1.5 rounded-xl border border-red-200 bg-white px-2.5 text-xs font-bold text-red-800 transition hover:border-red-400 hover:bg-red-50 sm:h-10 sm:max-w-[12rem] sm:px-3">
             <Building2 className="h-4 w-4 shrink-0 text-red-700" /><span className="truncate">{selected === 'ALL' ? 'Tout' : schools.find((school) => school.id === selected)?.acronym ?? schools.find((school) => school.id === selected)?.name ?? 'Écoles'}</span><ChevronDown className="h-3 w-3 shrink-0" />
           </button>
           {panel === 'schools' && <>
             <button type="button" aria-label="Fermer le filtre établissements" className="fixed inset-0 z-40 cursor-default" onClick={() => setPanel(null)} />
-            <div className="absolute left-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
+            <div className="absolute right-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl">
               <input autoFocus value={schoolQuery} onChange={(event) => setSchoolQuery(event.target.value)} placeholder="Rechercher une école…" className="h-10 w-full rounded-xl border border-neutral-300 px-3 text-sm text-black outline-none focus:border-black" />
               <div className="mt-2 max-h-72 overflow-y-auto">
                 <button type="button" onClick={() => chooseSchool('ALL')} className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-bold text-black hover:bg-neutral-100">Tout Studify</button>
@@ -87,14 +94,6 @@ export function MarketplaceToolbar({ value, onChange, onSubmit, showHomeSections
             </div>
           </>}
         </div>
-
-        <h1 className="studify-brand min-w-0 flex-1 text-center text-xl font-black tracking-tight text-red-800 sm:text-2xl">Studify</h1>
-
-        <nav aria-label="Navigation principale" className="hidden lg:flex shrink-0 items-center gap-5 xl:gap-7">
-          <a href="/" aria-current={typeof window !== 'undefined' && window.location.pathname === '/' ? 'page' : undefined} className="whitespace-nowrap text-sm font-black tracking-tight text-slate-800 transition-colors hover:text-red-700 xl:text-base">Accueil</a>
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button type="button" onClick={() => setPanel(panel === 'search' ? null : 'search')} aria-label="Ouvrir la recherche" aria-expanded={panel === 'search'} className="flex h-8 w-8 items-center justify-center rounded-full border-0 bg-transparent text-slate-700 transition-colors hover:bg-red-50 hover:text-red-700 sm:h-8 sm:w-8"><Search className="h-4 w-4" /></button>
           <div className="relative">
             <button type="button" onClick={() => setPanel(panel === 'settings' ? null : 'settings')} aria-label="Paramètres" aria-expanded={panel === 'settings'} className="flex h-8 w-8 items-center justify-center rounded-full border-0 bg-transparent text-slate-700 transition-colors hover:bg-red-50 hover:text-red-700 sm:h-8 sm:w-8"><Settings className="h-4 w-4" /></button>
