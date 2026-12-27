@@ -801,3 +801,27 @@ body:not(:has(.auth-experience)) ::selection {
   background: var(--sf-red-deep) !important;
   color: #fff !important;
 }
+
+
+/* Top toolbar layout: brand left, establishment selector grouped with actions right. */
+body:not(:has(.auth-experience)) .studify-marketplace-topbar > .container-premium > div {
+  justify-content: flex-start !important;
+}
+body:not(:has(.auth-experience)) .studify-marketplace-topbar .studify-brand {
+  flex: 0 0 auto !important;
+  margin-right: auto !important;
+  text-align: left !important;
+}
+body:not(:has(.auth-experience)) .studify-marketplace-topbar button[aria-label="Filtrer par établissement"] {
+  color: #171717 !important;
+  background: #ffffff !important;
+  border-color: #d4d4d4 !important;
+}
+body:not(:has(.auth-experience)) .studify-marketplace-topbar button[aria-label="Filtrer par établissement"] svg {
+  color: #171717 !important;
+}
+body:not(:has(.auth-experience)) .studify-marketplace-topbar button[aria-label="Filtrer par établissement"]:hover {
+  color: #000000 !important;
+  background: #f5f5f5 !important;
+  border-color: #a3a3a3 !important;
+}
