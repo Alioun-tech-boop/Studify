@@ -98,6 +98,7 @@ export const registerSchema = z
     phone: z.string().trim().refine((value) => toE164(value) !== null, 'Numéro de téléphone invalide.'),
     isStudent: z.boolean().default(true),
     establishmentId: z.string().uuid().optional().nullable(),
+    isExternal: z.boolean().default(false),
     site: z.enum(SITES).optional(),
     buildingNumber: z.string().trim().max(10).optional(),
     roomNumber: z.string().trim().max(10).optional(),
@@ -116,7 +117,10 @@ export const registerSchema = z
       ctx.addIssue({ code: 'custom', path: ['establishmentId'], message: 'Un non-étudiant ne doit pas être rattaché à un établissement.' })
     }
     const is2ie = data.establishmentId === TWO_IE_ESTABLISHMENT_ID
-    if (is2ie) {
+    if (data.isExternal && !is2ie) {
+      ctx.addIssue({ code: 'custom', path: ['isExternal'], message: 'Le statut externe est réservé aux étudiants de 2iE.' })
+    }
+    if (is2ie && !data.isExternal) {
       const parsedLocation = locationSchema.safeParse({
         site: data.site, buildingNumber: data.buildingNumber,
         roomNumber: data.roomNumber, floor: data.floor,
