@@ -171,7 +171,7 @@ export default function ProfilePage() {
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-muted sm:flex-col">
               <span className="inline-flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5 text-brand-500" /> Inscrit le {joinedAt}</span>
-              {user.establishment && <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-brand-500" /> Établissement <strong className="text-brand-800">{user.establishment.acronym ?? user.establishment.name}</strong></span>}{user.location && <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-brand-500" /> Référence <strong className="font-mono text-brand-800">{user.location.reference}</strong></span>}
+              {user.establishment && <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-brand-500" /> Établissement <strong className="text-brand-800">{user.establishment.acronym ?? user.establishment.name}</strong></span>}{user.isExternal ? <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-brand-500" /> Localisation <strong className="text-brand-800">Externe</strong></span> : user.location && <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-brand-500" /> Référence <strong className="font-mono text-brand-800">{user.location.reference}</strong></span>}
             </div>
           </div>
         </Card>
@@ -199,7 +199,7 @@ export default function ProfilePage() {
         {user.role === 'MERCHANT' && user.store?.approvalStatus === 'APPROVED' && <MerchantSubscriptionCard />}
 
         <div className="flex gap-1 overflow-x-auto rounded-2xl border border-line bg-white p-1.5 scrollbar-none">
-          {tabs.filter((item) => (item.id !== 'localisation' || Boolean(user.location)) && (!item.merchantOnly || (user.role === 'MERCHANT' && user.store?.approvalStatus === 'APPROVED'))).map((item) => {
+          {tabs.filter((item) => (item.id !== 'localisation' || (Boolean(user.location) && !user.isExternal)) && (!item.merchantOnly || (user.role === 'MERCHANT' && user.store?.approvalStatus === 'APPROVED'))).map((item) => {
             const Icon = item.icon
             return (
               <button
