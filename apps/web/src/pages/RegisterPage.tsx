@@ -29,6 +29,7 @@ export default function RegisterPage() {
   const [establishmentId, setEstablishmentId] = useState<string>(TWO_IE_ESTABLISHMENT_ID)
   const [establishments, setEstablishments] = useState<Establishment[]>([])
   const [location, setLocation] = useState<LocationValue>(initialLocation)
+  const [isExternal, setIsExternal] = useState(false)
   const [storeName, setStoreName] = useState('')
   const [description, setDescription] = useState('')
   const [acceptPrivacy, setAcceptPrivacy] = useState(false)
@@ -103,7 +104,8 @@ export default function RegisterPage() {
       const result = await register({
         role, firstName, lastName, email, phone, password, isStudent,
         establishmentId: isStudent ? establishmentId : null,
-        ...(is2ie ? location : {}),
+        isExternal: is2ie && isExternal,
+        ...(is2ie && !isExternal ? location : {}),
         ...(role === 'MERCHANT' ? { storeName, description } : {}),
         acceptPrivacy, acceptTerms, acceptManagement,
       })
@@ -131,7 +133,7 @@ export default function RegisterPage() {
   const stepTitle: Record<string, string> = {
     identity: 'Vos coordonnées', email: 'Votre e-mail', password: 'Votre mot de passe',
     profile: 'Votre espace', establishment: 'Votre établissement',
-    location: 'Votre logement', store: 'Votre boutique', legal: 'Finaliser',
+    location: 'Votre localisation', store: 'Votre boutique', legal: 'Finaliser',
   }
 
   return (
@@ -188,7 +190,21 @@ export default function RegisterPage() {
           {selectedEstablishment && <p className="text-xs text-white/70">{selectedEstablishment.name}</p>}
         </div>}
 
-        {current === 'location' && <LocationForm value={location} onChange={setLocation} errors={errors} />}
+        {current === 'location' && <div className="space-y-4">
+          <fieldset>
+            <legend className="mb-2 text-sm font-semibold text-white">Votre situation à 2iE</legend>
+            <div className="grid grid-cols-2 gap-3">
+              <button type="button" onClick={() => setIsExternal(false)} className={cn('rounded-xl border p-3 text-sm font-bold', !isExternal ? 'border-white bg-white/20' : 'border-white/20 bg-white/5')}>Interne</button>
+              <button type="button" onClick={() => setIsExternal(true)} className={cn('rounded-xl border p-3 text-sm font-bold', isExternal ? 'border-white bg-white/20' : 'border-white/20 bg-white/5')}>Externe</button>
+            </div>
+          </fieldset>
+          {isExternal
+            ? <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-4 text-sm text-white">
+                <p className="font-bold">Localisation : Externe</p>
+                <p className="mt-1 text-white/70">Aucun numéro de bâtiment, de chambre ou étage n’est nécessaire.</p>
+              </div>
+            : <LocationForm value={location} onChange={setLocation} errors={errors} />}
+        </div>}
 
         {current === 'store' && <div className="space-y-4">
           <Input label="Nom de la boutique" icon={Store} value={storeName} onChange={(e) => setStoreName(e.target.value)} placeholder="Nom de votre boutique" error={errorOf('storeName')} />

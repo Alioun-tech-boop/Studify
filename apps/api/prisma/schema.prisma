@@ -215,6 +215,7 @@ model User {
   locationId      String?        @map("location_id") @db.Uuid
   location        Location?      @relation(fields: [locationId], references: [id])
   isStudent       Boolean        @default(true) @map("is_student")
+  isExternal      Boolean        @default(false) @map("is_external")
   isGlobalEventRepresentative Boolean @default(false) @map("is_global_event_representative")
   establishmentId String?        @map("establishment_id") @db.Uuid
   establishment   Establishment? @relation(fields: [establishmentId], references: [id])

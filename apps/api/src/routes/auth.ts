@@ -151,7 +151,7 @@ export async function authRoutes(app: FastifyInstance) {
     }
 
     const phone = toE164(data.phone)!
-    const locationData = data.establishmentId === TWO_IE_ESTABLISHMENT_ID
+    const locationData = data.establishmentId === TWO_IE_ESTABLISHMENT_ID && !data.isExternal
       ? {
           site: data.site!,
           buildingNumber: data.buildingNumber!,
@@ -174,6 +174,7 @@ export async function authRoutes(app: FastifyInstance) {
         managementAcceptedAt: new Date(),
         policyVersion: '2026-12-08',
         isStudent: data.isStudent,
+        isExternal: data.isExternal,
         establishment: data.establishmentId ? { connect: { id: data.establishmentId } } : undefined,
         location: locationData ? { create: locationData } : undefined,
         store:
