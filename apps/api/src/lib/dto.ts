@@ -25,6 +25,7 @@ export interface SelfUser {
   profilePhotoUrl: string | null
   createdAt: string
   isStudent: boolean
+  isExternal: boolean
   establishment: { id: string; name: string; acronym: string | null; type: string; sector: string } | null
   location: {
     site: Site
@@ -65,6 +66,7 @@ export function toSelfUser(user: AuthUserRecord): SelfUser {
     profilePhotoUrl: user.profilePhotoUrl,
     createdAt: user.createdAt.toISOString(),
     isStudent: user.isStudent,
+    isExternal: user.isExternal,
     establishment: user.establishment,
     location: user.location ? {
       site: user.location.site,
