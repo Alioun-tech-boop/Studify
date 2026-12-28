@@ -15,6 +15,7 @@ export interface SelfUser {
   profilePhotoUrl: string | null
   createdAt: string
   isStudent: boolean
+  isExternal: boolean
   establishment: { id: string; name: string; acronym: string | null; type: string; sector: string; city: string | null } | null
   location: {
     site: Site
@@ -301,6 +302,7 @@ export interface RegisterPayload {
   password: string
   phone: string
   isStudent: boolean
+  isExternal?: boolean
   establishmentId: string | null
   site?: Site
   buildingNumber?: string
